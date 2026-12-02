@@ -9,14 +9,33 @@ use Illuminate\Support\Facades\Auth;    // <--- Wajib ditambahkan
 
 class TugasController extends Controller
 {
-    // 1. TAMPILKAN SEMUA TUGAS
+    // 1. TAMPILKAN SEMUA TUGAS (GET)
     public function index(Request $request)
     {
-        $semua_tugas = Tugas::where('user_id', $request->user()->id)->get();
+        $semua_tugas = Tugas::where('user_id', $request->user()->id)
+            ->orderBy('tanggal_deadline', 'asc')
+            ->get();
         return response()->json([
             'pesan' => 'Data tugas berhasil diambil', 
             'data' => $semua_tugas
         ]);
+    }
+
+    // 1B. TAMPILKAN DETAIL TUGAS BERDASARKAN ID (GET by ID)
+    public function show(Request $request, $id)
+    {
+        $tugas = Tugas::where('id', $id)
+            ->where('user_id', $request->user()->id)
+            ->first();
+
+        if (!$tugas) {
+            return response()->json(['pesan' => 'Tugas tidak ditemukan'], 404);
+        }
+
+        return response()->json([
+            'pesan' => 'Detail tugas berhasil diambil',
+            'data' => $tugas
+        ], 200);
     }
 
     // 2. SIMPAN TUGAS BARU

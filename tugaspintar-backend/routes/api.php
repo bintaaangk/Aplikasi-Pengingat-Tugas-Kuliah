@@ -25,8 +25,9 @@ Route::post('/login', [AuthController::class, 'login']);
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::post('/ubah-password', [AuthController::class, 'ubahPassword']);
-    Route::get('/tugas', [TugasController::class, 'index']);      
-    Route::post('/tugas', [TugasController::class, 'store']);     
+    Route::get('/tugas', [TugasController::class, 'index']);
+    Route::get('/tugas/{id}', [TugasController::class, 'show']);
+    Route::post('/tugas', [TugasController::class, 'store']);
     Route::put('/tugas/{id}', [TugasController::class, 'update']);
     Route::delete('/tugas/{id}', [TugasController::class, 'destroy']);
 
